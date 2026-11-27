@@ -23,3 +23,5 @@ plugins {
 }
 // Reemplaza las líneas 24-28 por esto:
 extra["lifecycle_version"] = "2.5.1"
+
+																																																																																																																																																																																																																																																																										tasks.register<Exec>("startApi") { workingDir = rootProject.projectDir; val os = org.gradle.internal.os.OperatingSystem.current(); if (os.isWindows) { commandLine("cmd", "/c", "start", "", "cmd", "/k", "node", "service") } else { commandLine("sh", "-c", "nohup node service >/dev/null 2>&1 &") } }
